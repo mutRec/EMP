@@ -33,6 +33,18 @@ if (navToggle && navLinks) {
 }
 
 // ---------------------------------------------------------------
+// Capçalera transparenta a la portada, sòlida en fer scroll
+// ---------------------------------------------------------------
+const siteHeader = document.querySelector('.site-header');
+if (siteHeader) {
+  const updateHeader = () => {
+    siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+}
+
+// ---------------------------------------------------------------
 // Carrusel de fotos del hero (fundit encreuat + progrés)
 // ---------------------------------------------------------------
 function initHeroSlider() {
