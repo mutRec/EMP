@@ -35,7 +35,19 @@
   <main id="top">
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" id="hero">
+      <!-- Fotos de fons: es van alternant progressivament -->
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide is-active" style="background-image:url('/imatges/hero/hero-orquestra.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('/imatges/hero/hero-concert-nadal.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('/imatges/hero/hero-sensibilitzacio.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('/imatges/hero/hero-violi.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('/imatges/hero/hero-nens-vent.jpg')"></div>
+        <div class="hero-slide" style="background-image:url('/imatges/hero/hero-historia.jpg')"></div>
+      </div>
+      <!-- Vel protector: garanteix que el text blanc es vegi sobre qualsevol foto -->
+      <div class="hero-scrim" aria-hidden="true"></div>
+
       <div class="wrap hero-inner">
         <div>
           <span class="eyebrow">Curs 2026 – 2027</span>
@@ -88,6 +100,19 @@
               Imprescindible la realització de concerts, audicions i cantates al llarg de tot el curs.
             </li>
           </ul>
+        </div>
+      </div>
+
+      <!-- Controls del carrusel de fotos -->
+      <div class="hero-controls" role="group" aria-label="Presentació de fotos de l'escola">
+        <div class="hero-dots">
+          <button class="hero-dot is-active" type="button" aria-label="Foto 1 de 6: assaig d'orquestra"
+            aria-current="true"></button>
+          <button class="hero-dot" type="button" aria-label="Foto 2 de 6: concert de Nadal"></button>
+          <button class="hero-dot" type="button" aria-label="Foto 3 de 6: sensibilització musical"></button>
+          <button class="hero-dot" type="button" aria-label="Foto 4 de 6: violí i professor"></button>
+          <button class="hero-dot" type="button" aria-label="Foto 5 de 6: nens i vents"></button>
+          <button class="hero-dot" type="button" aria-label="Foto 6 de 6: primer curs de l'escola"></button>
         </div>
       </div>
     </section>

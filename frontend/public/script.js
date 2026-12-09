@@ -33,6 +33,62 @@ if (navToggle && navLinks) {
 }
 
 // ---------------------------------------------------------------
+// Carrusel de fotos del hero (fundit encreuat + progrés)
+// ---------------------------------------------------------------
+function initHeroSlider() {
+  const hero = document.getElementById('hero');
+  if (!hero) return;
+
+  const slides = Array.from(hero.querySelectorAll('.hero-slide'));
+  const dots = Array.from(hero.querySelectorAll('.hero-dot'));
+  const dotsBox = hero.querySelector('.hero-dots');
+  if (slides.length < 2 || dots.length !== slides.length) return;
+
+  const DURATION = 6000;
+  let index = 0;
+  let timer = null;
+
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(() => show(index + 1), DURATION);
+  }
+
+  function show(next) {
+    index = (next + slides.length) % slides.length;
+    slides.forEach((slide, i) => slide.classList.toggle('is-active', i === index));
+    dots.forEach((dot, i) => {
+      const active = i === index;
+      dot.classList.toggle('is-active', active);
+      if (active) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+    schedule();
+  }
+
+  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+
+  if (dotsBox) {
+    dotsBox.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (index + 1) % dots.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (index - 1 + dots.length) % dots.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = dots.length - 1;
+      if (next !== null) {
+        e.preventDefault();
+        show(next);
+        dots[next].focus();
+      }
+    });
+  }
+
+  // Bucle constant: sense pausa en passar el ratolí ni en enfocar els controls
+  schedule();
+}
+
+document.addEventListener('DOMContentLoaded', initHeroSlider);
+
+// ---------------------------------------------------------------
 // Carregar els cursos disponibles al formulari
 // ---------------------------------------------------------------
 async function carregarCursos() {
