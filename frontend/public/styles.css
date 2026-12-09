@@ -100,11 +100,33 @@ p {
 }
 
 .section {
+  position: relative;
   padding: 72px 0;
+  isolation: isolate;
 }
 
 .section--alt {
   background: var(--color-bg-alt);
+}
+
+/* Gravado subtil (quadrícula) a les seccions de fons crema */
+.section:not(.section--alt)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(31, 58, 61, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 58, 61, 0.045) 1px, transparent 1px),
+    linear-gradient(rgba(31, 58, 61, 0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 58, 61, 0.022) 1px, transparent 1px);
+  background-size:
+    160px 160px,
+    160px 160px,
+    32px 32px,
+    32px 32px;
+  background-position: -1px -1px;
 }
 
 .section-head {
