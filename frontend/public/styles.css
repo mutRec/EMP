@@ -633,11 +633,11 @@ body.home .nav-links a {
   border-radius: var(--radius);
   padding: 26px 20px;
   text-align: center;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  /*transition: transform 0.18s ease, box-shadow 0.18s ease;*/
 }
 
 .niv-card:hover {
-  transform: translateY(-4px);
+  /*transform: translateY(-4px);*/
   box-shadow: var(--shadow);
 }
 
@@ -1836,10 +1836,11 @@ select.estat-select {
   margin-top: 12px;
   font-size: 1.1rem;
   color: var(--color-accent);
-  transition: transform 0.2s ease;
+  /*transition: transform 0.2s ease;*/
 }
 
 .niv-card--link:hover::after,
 .info-card--link:hover::after {
-  transform: translateX(4px);
+ /* transform: translateX(4px);*/
+ transform: none;
 }
