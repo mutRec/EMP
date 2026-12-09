@@ -10,6 +10,7 @@ yarn-error.log
 
 # Docker
 postgres_data/
+docker-compose.override.yml
 
 # Sistema operatiu i editors
 .DS_Store
