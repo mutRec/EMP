@@ -1864,5 +1864,6 @@ select.estat-select {
 .niv-card--link:hover::after,
 .info-card--link:hover::after {
  /* transform: translateX(4px);*/
+ box-shadow: var(--shadow);
  transform: none;
 }

@@ -30,7 +30,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-
   frontend:
     image: nginx:alpine
     restart: unless-stopped
