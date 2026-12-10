@@ -1,0 +1,1 @@
+UPDATE admins SET password_hash = '$2a$11$vWvqE62ZhRSc24RLUvm0vuBZtmiTwJuAkcu3g2Yn6R1pf.51IYwgq' WHERE username = 'admin';
