@@ -32,7 +32,7 @@ services:
     build: ./frontend         # ⚠️ ajusta la ruta si cal
     restart: unless-stopped
     ports:
-      - "80:80"               # ⚠️ ajusta el port que exposa Dokploy
+      - "8092:80"             # ⚠️ ajusta el port que exposa Dokploy
     depends_on:
       - backend
 
