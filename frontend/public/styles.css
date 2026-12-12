@@ -1069,8 +1069,10 @@ textarea {
   }
 
   .site-header .brand-name {
-    font-size: clamp(0.7rem, 3.6vw, 1.2rem);
-    line-height: 1.15;
+    font-size: clamp(0.75rem, 4.3vw, 1.4rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
     white-space: nowrap;
     max-width: none;
   }
@@ -2180,9 +2182,15 @@ select.estat-select {
     gap: 6px;
   }
 
+  .site-header .brand-logo-text {
+    width: 44px;
+    height: 44px;
+    font-size: 0.85rem;
+  }
+
   .nav-toggle {
-    min-width: 58px;
-    padding: 0 8px;
+    min-width: 56px;
+    padding: 0 7px;
     font-size: 0.8rem;
   }
 
@@ -2200,5 +2208,28 @@ select.estat-select {
 
   .stat-card .label {
     font-size: 0.66rem;
+  }
+}
+
+/* Pantalles molt estretes (≤360px): text al màxim sense trencar la línia */
+@media (max-width: 360px) {
+  .site-header .brand {
+    gap: 4px;
+  }
+
+  .site-header .brand-logo-text {
+    width: 40px;
+    height: 40px;
+    font-size: 0.8rem;
+  }
+
+  .site-header .brand-name {
+    font-size: 4vw;
+  }
+
+  .nav-toggle {
+    min-width: 52px;
+    padding: 0 6px;
+    font-size: 0.75rem;
   }
 }
