@@ -1,1 +1,1 @@
-UPDATE admins SET password_hash = '$2a$11$vWvqE62ZhRSc24RLUvm0vuBZtmiTwJuAkcu3g2Yn6R1pf.51IYwgq' WHERE username = 'admin';
+UPDATE admins SET password_hash = '$2a$10$S62B.7Jqbc.z6dK5aCHXbe2ZSgE0fGipgoDHG3K5Olxxl.eUNeNJ.' WHERE username = 'admin';

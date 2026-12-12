@@ -73,5 +73,5 @@ INSERT INTO cursos (nom, nivell, descripcio, preu, edat_min, edat_max, horari, p
 -- Contrasenya: Palau2026!
 -- ⚠️ IMPORTANT: canvia aquesta contrasenya després del primer accés (vegeu README).
 INSERT INTO admins (username, password_hash) VALUES
-('admin', '$2b$10$bDLUpZYG0aX1w5oDyjOVYeMMz/9hpqBjRg8lKbX6vEjTdgURNM53y')
+('admin', '$2a$10$S62B.7Jqbc.z6dK5aCHXbe2ZSgE0fGipgoDHG3K5Olxxl.eUNeNJ.')
 ON CONFLICT (username) DO NOTHING;

@@ -8,6 +8,7 @@ services:
       POSTGRES_DB: ${DB_NAME}
     volumes:
       - db_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U emp -demp_db"]
       interval: 5s
@@ -24,6 +25,9 @@ services:
       DB_HOST: db
       DB_PORT: 5432
       PORT: 3000              # ⚠️ ajusta el port del teu backend
+      JWT_SECRET: ${JWT_SECRET}
+      NODE_ENV: ${NODE_ENV:-development}
+      CORS_ORIGIN: ${CORS_ORIGIN}
     depends_on:
       db:
         condition: service_healthy
