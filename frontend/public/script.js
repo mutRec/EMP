@@ -32,6 +32,10 @@ if (navToggle && navLinks) {
   );
 }
 
+if (navOverlay) {
+  navOverlay.addEventListener('click', () => toggleMenu(false));
+}
+
 // ---------------------------------------------------------------
 // Capçalera transparenta a la portada, sòlida en fer scroll
 // ---------------------------------------------------------------
@@ -78,6 +82,26 @@ function initHeroSlider() {
   }
 
   dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+
+  // Lliscament horari a mòbil: passa de foto en lliscar cap a l'esquerra/dreta
+  let touchStartX = null;
+  let touchStartY = null;
+  hero.addEventListener('touchstart', (e) => {
+    const touch = e.changedTouches[0];
+    touchStartX = touch.clientX;
+    touchStartY = touch.clientY;
+  }, { passive: true });
+  hero.addEventListener('touchend', (e) => {
+    if (touchStartX === null) return;
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - touchStartX;
+    const dy = touch.clientY - touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      show(index + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
 
   if (dotsBox) {
     dotsBox.addEventListener('keydown', (e) => {

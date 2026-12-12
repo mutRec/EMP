@@ -365,26 +365,54 @@ body.home .nav-links a {
 
 .nav-toggle {
   display: none;
-  background: none;
-  border: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
   cursor: pointer;
-  padding: 6px;
-  z-index: 102;
+  z-index: 10000;
+  transition: color 0.18s ease;
 }
 
-.nav-toggle span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: #fff;
-  margin: 5px 0;
-  transition: 0.2s;
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+  color: #e6c65e;
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid #e6c65e;
+  outline-offset: 3px;
+}
+
+.nav-toggle-chevron {
+  width: 7px;
+  height: 7px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.nav:has(.nav-links.open) .nav-toggle-chevron {
+  transform: translateY(2px) rotate(225deg);
 }
 
 .nav-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(31, 58, 61, 0.55);
+  background: rgba(13, 30, 32, 0.25);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s ease;
@@ -1003,12 +1031,13 @@ textarea {
 /* ---------- Mòbil (≤860px) - Menú hamburguesa ---------- */
 @media (max-width: 860px) {
 
-  body {
+  body:not(.admin-body) {
     padding-top: 90px; /* ajusta segons alçada del header */
   }
 
-  body.home {
-    padding-top: 0; /* el hero ja comença a dalt i passa per sota del header */
+  body.home,
+  body.admin-body {
+    padding-top: 0; /* el hero passa per sota del header; l'admin no té header fix */
   }
 
   .site-header {
@@ -1023,38 +1052,97 @@ textarea {
   }
 
   .nav-toggle {
-    display: block;
+    display: inline-flex;
     position: relative;
     z-index: 10000;
   }
 
+  /* Logotip, text i botó Menú alineats */
+  .site-header .nav {
+    padding: 12px 4px;
+  }
+
+  .site-header .brand {
+    gap: 8px;
+    margin-left: 4px;
+    min-width: 0;
+  }
+
+  .site-header .brand-name {
+    font-size: clamp(0.7rem, 3.6vw, 1.2rem);
+    line-height: 1.15;
+    white-space: nowrap;
+    max-width: none;
+  }
+
+  .site-header .brand-logo-text {
+    width: 48px;
+    height: 48px;
+    font-size: 0.9rem;
+    border-radius: 8px;
+  }
+
   .nav-links {
-    position: fixed;
-    top: 0;
+    position: absolute;
+    top: calc(100% + 8px);
     left: 0;
-    bottom: 0;
-    width: 85%;
-    max-width: 350px;
-    background: var(--color-bg-alt);
+    width: min(100%, 360px);
+    max-height: calc(100vh - 90px);
+    background: rgba(13, 30, 32, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 16px;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    padding: 70px 28px 60px; /* ajustat */
-    gap: 4px;
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-    box-shadow: var(--shadow-lg);
+    padding: 10px;
+    gap: 2px;
+    transform: translateY(-8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 12px 28px rgba(13, 30, 32, 0.18);
     z-index: 101;
     overflow-y: auto;
   }
 
   .nav-links.open {
-    transform: translateX(0);
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-links a,
+  .nav-links a.cta {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.92);
+    transition: color 0.18s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a:focus-visible {
+    background: transparent;
+    color: #e6c65e;
+  }
+
+  .nav-links a.cta {
+    color: #e6c65e;
+    font-weight: 700;
+  }
+
+  .nav-links a.cta:hover,
+  .nav-links a.cta:focus-visible {
+    color: #fff;
+  }
+
+  body.home .nav-links a {
+    text-shadow: none;
   }
 
   /* HERO APILAT I CENTRAT */
   .hero {
-    padding: 120px 0 104px; /* més espai superior per compensar el header fix */
+    padding: 116px 0 122px; /* espai per al header fix i per als controls del carrusel */
     text-align: center;
   }
 
@@ -1067,11 +1155,22 @@ textarea {
   }
 
   .hero-controls {
-    bottom: 22px;
+    bottom: 24px;
+  }
+
+  .hero-dots {
+    gap: 7px;
+    padding: 11px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(13, 30, 32, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
 
   .hero-dot {
-    width: 30px;
+    width: 26px;
+    height: 6px;
   }
 
   .hero-inner {
@@ -1165,7 +1264,7 @@ textarea {
 
   /* 🔧 Hero més compacte */
   .hero {
-    padding: 64px 0 96px;
+    padding: 84px 0 120px;
   }
 
   .hero h1 {
@@ -1182,6 +1281,7 @@ textarea {
 
   .hero-card {
     padding: 22px;
+    margin-top: 8px;
   }
 
   /* 🔧 Formulari matrícula més compacte */
@@ -1866,4 +1966,220 @@ select.estat-select {
  /* transform: translateX(4px);*/
  box-shadow: var(--shadow);
  transform: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE EXTRA — Panell d'administració en mòbil
+   Les taules es converteixen en targetes amb etiquetes (data-label).
+   ========================================================================== */
+@media (max-width: 700px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+
+  .admin-topbar {
+    padding: 10px 0;
+  }
+
+  .admin-topbar .brand {
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .admin-topbar .brand-logo-text {
+    width: 34px;
+    height: 34px;
+    font-size: 0.7rem;
+  }
+
+  .admin-topbar .brand-name {
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .admin-user {
+    gap: 8px;
+  }
+
+  .admin-user > span {
+    display: none; /* el nom de l'usuari sobra en pantalles estretes */
+  }
+
+  .admin-user .avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .admin-user .btn {
+    font-size: 0.74rem;
+    padding: 6px 10px;
+    white-space: nowrap;
+  }
+
+  .admin-main {
+    padding: 22px 0 48px;
+  }
+
+  .admin-section {
+    margin-bottom: 28px;
+  }
+
+  .admin-section-head h2 {
+    font-size: 1.15rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card .value {
+    font-size: 1.35rem;
+  }
+
+  .filters-bar {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+
+  /* --- Taules → targetes --- */
+  .table-wrap {
+    background: transparent;
+    border: 0;
+    overflow: visible;
+  }
+
+  table {
+    display: block;
+    min-width: 0;
+  }
+
+  thead {
+    display: none;
+  }
+
+  tbody {
+    display: block;
+  }
+
+  tbody tr {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+  }
+
+  tbody tr:hover {
+    background: #fff;
+  }
+
+  tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--color-border);
+    font-size: 0.88rem;
+  }
+
+  tbody td:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 38%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-soft);
+  }
+
+  tbody td.actions-cell {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  tbody td.actions-cell::before {
+    margin-right: auto;
+  }
+
+  tbody td.comment-cell {
+    max-width: none;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+  }
+
+  .empty-row td,
+  .empty-row td::before {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .empty-row td::before {
+    content: none;
+  }
+
+  /* --- Modal i avís --- */
+  .modal {
+    padding: 22px 18px;
+    max-height: 92vh;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-header .brand {
+    gap: 6px;
+  }
+
+  .nav-toggle {
+    min-width: 58px;
+    padding: 0 8px;
+    font-size: 0.8rem;
+  }
+
+  .login-card {
+    padding: 24px 18px;
+  }
+
+  .login-card h1 {
+    font-size: 1.15rem;
+  }
+
+  .brand-name-login {
+    font-size: 1rem;
+  }
+
+  .stat-card .label {
+    font-size: 0.66rem;
+  }
 }

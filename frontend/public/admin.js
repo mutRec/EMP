@@ -174,14 +174,14 @@ async function carregarMatricules() {
       const tr = document.createElement('tr');
       const badgeClass = ESTAT_CLASSES[m.estat] || '';
       tr.innerHTML = `
-        <td>${formatDataHora(m.data_matricula)}</td>
-        <td><strong>${escapeHtml(m.nom_complet)}</strong><br><span style="font-size:0.78rem;color:var(--color-ink-soft);">${NIVELL_LABELS[m.nivell] || m.nivell}</span></td>
-        <td>${escapeHtml(m.email)}<br><span style="font-size:0.78rem;color:var(--color-ink-soft);">${escapeHtml(m.telefon || '')}</span></td>
-        <td>${escapeHtml(m.curs_nom)}</td>
-        <td>${Number(m.preu).toFixed(0)} €</td>
-        <td class="comment-cell" title="${escapeHtml(m.comentaris || '')}">${escapeHtml(m.comentaris || '—')}</td>
-        <td><span class="badge ${badgeClass}">${m.estat}</span></td>
-        <td class="actions-cell">
+        <td data-label="Data">${formatDataHora(m.data_matricula)}</td>
+        <td data-label="Alumne"><strong>${escapeHtml(m.nom_complet)}</strong><br><span style="font-size:0.78rem;color:var(--color-ink-soft);">${NIVELL_LABELS[m.nivell] || m.nivell}</span></td>
+        <td data-label="Contacte">${escapeHtml(m.email)}<br><span style="font-size:0.78rem;color:var(--color-ink-soft);">${escapeHtml(m.telefon || '')}</span></td>
+        <td data-label="Curs">${escapeHtml(m.curs_nom)}</td>
+        <td data-label="Preu">${Number(m.preu).toFixed(0)} €</td>
+        <td class="comment-cell" data-label="Comentaris" title="${escapeHtml(m.comentaris || '')}">${escapeHtml(m.comentaris || '—')}</td>
+        <td data-label="Estat"><span class="badge ${badgeClass}">${m.estat}</span></td>
+        <td class="actions-cell" data-label="Accions">
           <select class="estat-select" data-id="${m.matricula_id}">
             <option value="pendent" ${m.estat === 'pendent' ? 'selected' : ''}>Pendent</option>
             <option value="confirmada" ${m.estat === 'confirmada' ? 'selected' : ''}>Confirmada</option>
@@ -288,13 +288,13 @@ async function carregarCursosAdmin() {
     cursos.forEach((c) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td><strong>${escapeHtml(c.nom)}</strong></td>
-        <td>${NIVELL_LABELS[c.nivell] || c.nivell}</td>
-        <td>${Number(c.preu).toFixed(0)} €</td>
-        <td>${c.places_disponibles}/${c.places_totals}</td>
-        <td>${escapeHtml(c.horari || '—')}</td>
-        <td><span class="badge ${c.actiu ? 'badge--confirmada' : 'badge--cancel'}">${c.actiu ? 'Actiu' : 'Inactiu'}</span></td>
-        <td class="actions-cell">
+        <td data-label="Curs"><strong>${escapeHtml(c.nom)}</strong></td>
+        <td data-label="Nivell">${NIVELL_LABELS[c.nivell] || c.nivell}</td>
+        <td data-label="Preu">${Number(c.preu).toFixed(0)} €</td>
+        <td data-label="Places">${c.places_disponibles}/${c.places_totals}</td>
+        <td data-label="Horari">${escapeHtml(c.horari || '—')}</td>
+        <td data-label="Estat"><span class="badge ${c.actiu ? 'badge--confirmada' : 'badge--cancel'}">${c.actiu ? 'Actiu' : 'Inactiu'}</span></td>
+        <td class="actions-cell" data-label="Accions">
           <button class="btn btn--sm btn--ghost" data-edit-curs="${c.id}">Editar</button>
           <button class="btn btn--sm btn--danger" data-delete-curs="${c.id}">Eliminar</button>
         </td>
