@@ -1987,16 +1987,13 @@ select.estat-select {
   }
 
   .admin-topbar .brand-logo-text {
-    width: 34px;
-    height: 34px;
-    font-size: 0.7rem;
+    width: 38px;
+    height: 38px;
+    font-size: 0.8rem;
   }
 
   .admin-topbar .brand-name {
-    font-size: 1rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    display: none;
   }
 
   .admin-user {
@@ -2058,6 +2055,7 @@ select.estat-select {
   table {
     display: block;
     min-width: 0;
+    max-width: 100%;
   }
 
   thead {
@@ -2084,10 +2082,11 @@ select.estat-select {
 
   tbody td {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     width: 100%;
+    max-width: 100%;
     padding: 8px 0;
     border-bottom: 1px dashed var(--color-border);
     font-size: 0.88rem;
@@ -2100,7 +2099,8 @@ select.estat-select {
 
   tbody td::before {
     content: attr(data-label);
-    flex: 0 0 38%;
+    flex: 0 0 34%;
+    padding-top: 1px;
     font-size: 0.7rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -2108,13 +2108,32 @@ select.estat-select {
     color: var(--color-ink-soft);
   }
 
-  tbody td.actions-cell {
-    justify-content: flex-end;
-    flex-wrap: wrap;
+  .cell-value {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
-  tbody td.actions-cell::before {
-    margin-right: auto;
+  .cell-value strong {
+    overflow-wrap: anywhere;
+  }
+
+  tbody td.actions-cell .cell-value {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  tbody td.actions-cell .cell-value > * {
+    max-width: 100%;
+  }
+
+  tbody td.actions-cell {
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: nowrap;
   }
 
   tbody td.comment-cell {

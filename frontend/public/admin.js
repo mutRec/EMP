@@ -174,21 +174,21 @@ async function carregarMatricules() {
       const tr = document.createElement('tr');
       const badgeClass = ESTAT_CLASSES[m.estat] || '';
       tr.innerHTML = `
-        <td data-label="Data">${formatDataHora(m.data_matricula)}</td>
-        <td data-label="Alumne"><strong>${escapeHtml(m.nom_complet)}</strong><br><span style="font-size:0.78rem;color:var(--color-ink-soft);">${NIVELL_LABELS[m.nivell] || m.nivell}</span></td>
-        <td data-label="Contacte">${escapeHtml(m.email)}<br><span style="font-size:0.78rem;color:var(--color-ink-soft);">${escapeHtml(m.telefon || '')}</span></td>
-        <td data-label="Curs">${escapeHtml(m.curs_nom)}</td>
-        <td data-label="Preu">${Number(m.preu).toFixed(0)} €</td>
-        <td class="comment-cell" data-label="Comentaris" title="${escapeHtml(m.comentaris || '')}">${escapeHtml(m.comentaris || '—')}</td>
-        <td data-label="Estat"><span class="badge ${badgeClass}">${m.estat}</span></td>
-        <td class="actions-cell" data-label="Accions">
+        <td data-label="Data"><span class="cell-value">${formatDataHora(m.data_matricula)}</span></td>
+        <td data-label="Alumne"><span class="cell-value"><strong>${escapeHtml(m.nom_complet)}</strong><br><span style="font-size:0.78rem;color:var(--color-ink-soft);">${NIVELL_LABELS[m.nivell] || m.nivell}</span></span></td>
+        <td data-label="Contacte"><span class="cell-value">${escapeHtml(m.email)}<br><span style="font-size:0.78rem;color:var(--color-ink-soft);">${escapeHtml(m.telefon || '')}</span></span></td>
+        <td data-label="Curs"><span class="cell-value">${escapeHtml(m.curs_nom)}</span></td>
+        <td data-label="Preu"><span class="cell-value">${Number(m.preu).toFixed(0)} €</span></td>
+        <td class="comment-cell" data-label="Comentaris" title="${escapeHtml(m.comentaris || '')}"><span class="cell-value">${escapeHtml(m.comentaris || '—')}</span></td>
+        <td data-label="Estat"><span class="cell-value"><span class="badge ${badgeClass}">${m.estat}</span></span></td>
+        <td class="actions-cell" data-label="Accions"><span class="cell-value">
           <select class="estat-select" data-id="${m.matricula_id}">
             <option value="pendent" ${m.estat === 'pendent' ? 'selected' : ''}>Pendent</option>
             <option value="confirmada" ${m.estat === 'confirmada' ? 'selected' : ''}>Confirmada</option>
             <option value="cancel·lada" ${m.estat === 'cancel·lada' ? 'selected' : ''}>Cancel·lada</option>
           </select>
           <button class="btn btn--sm btn--danger" data-delete-matricula="${m.matricula_id}">Eliminar</button>
-        </td>
+        </span></td>
       `;
       tbody.appendChild(tr);
     });
@@ -288,16 +288,16 @@ async function carregarCursosAdmin() {
     cursos.forEach((c) => {
       const tr = document.createElement('tr');
       tr.innerHTML = `
-        <td data-label="Curs"><strong>${escapeHtml(c.nom)}</strong></td>
-        <td data-label="Nivell">${NIVELL_LABELS[c.nivell] || c.nivell}</td>
-        <td data-label="Preu">${Number(c.preu).toFixed(0)} €</td>
-        <td data-label="Places">${c.places_disponibles}/${c.places_totals}</td>
-        <td data-label="Horari">${escapeHtml(c.horari || '—')}</td>
-        <td data-label="Estat"><span class="badge ${c.actiu ? 'badge--confirmada' : 'badge--cancel'}">${c.actiu ? 'Actiu' : 'Inactiu'}</span></td>
-        <td class="actions-cell" data-label="Accions">
+        <td data-label="Curs"><span class="cell-value"><strong>${escapeHtml(c.nom)}</strong></span></td>
+        <td data-label="Nivell"><span class="cell-value">${NIVELL_LABELS[c.nivell] || c.nivell}</span></td>
+        <td data-label="Preu"><span class="cell-value">${Number(c.preu).toFixed(0)} €</span></td>
+        <td data-label="Places"><span class="cell-value">${c.places_disponibles}/${c.places_totals}</span></td>
+        <td data-label="Horari"><span class="cell-value">${escapeHtml(c.horari || '—')}</span></td>
+        <td data-label="Estat"><span class="cell-value"><span class="badge ${c.actiu ? 'badge--confirmada' : 'badge--cancel'}">${c.actiu ? 'Actiu' : 'Inactiu'}</span></span></td>
+        <td class="actions-cell" data-label="Accions"><span class="cell-value">
           <button class="btn btn--sm btn--ghost" data-edit-curs="${c.id}">Editar</button>
           <button class="btn btn--sm btn--danger" data-delete-curs="${c.id}">Eliminar</button>
-        </td>
+        </span></td>
       `;
       tbody.appendChild(tr);
     });
