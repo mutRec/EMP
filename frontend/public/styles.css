@@ -248,7 +248,7 @@ body.home .site-header::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(13, 30, 32, 0.45), rgba(13, 30, 32, 0));
+  background: linear-gradient(180deg, rgba(13, 30, 32, 0.28), rgba(13, 30, 32, 0));
   pointer-events: none;
   transition: opacity 0.25s ease;
 }
@@ -367,28 +367,26 @@ body.home .nav-links a {
   display: none;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  height: 34px;
-  padding: 0 14px;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 1.5px solid rgba(255, 255, 255, 0.5);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #fff;
-  font-family: var(--font-body);
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1;
   cursor: pointer;
   z-index: 10000;
-  transition: color 0.18s ease;
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
 
 .nav-toggle:hover,
 .nav-toggle:focus-visible {
   color: #e6c65e;
+  border-color: rgba(230, 198, 94, 0.7);
+  background: rgba(230, 198, 94, 0.12);
 }
 
 .nav-toggle:focus-visible {
@@ -396,17 +394,35 @@ body.home .nav-links a {
   outline-offset: 3px;
 }
 
-.nav-toggle-chevron {
-  width: 7px;
-  height: 7px;
-  border-right: 1.6px solid currentColor;
-  border-bottom: 1.6px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-  transition: transform 0.2s ease;
+/* Icona hamburguesa: tres barres que es transformen en una X en obrir el menú */
+.nav-toggle-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 20px;
+  height: 14px;
 }
 
-.nav:has(.nav-links.open) .nav-toggle-chevron {
-  transform: translateY(2px) rotate(225deg);
+.nav-toggle-bars span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: center;
+  transition: transform 0.22s ease, opacity 0.18s ease;
+}
+
+.nav:has(.nav-links.open) .nav-toggle-bars span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav:has(.nav-links.open) .nav-toggle-bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav:has(.nav-links.open) .nav-toggle-bars span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
 }
 
 .nav-overlay {
@@ -456,6 +472,7 @@ body.home .nav-links a {
   background-position: center;
   background-repeat: no-repeat;
   opacity: 0;
+  filter: brightness(1.08) saturate(1.05);
   transform: scale(1.02);
   transition: opacity 1.1s ease, transform 9s ease-out;
   will-change: opacity, transform;
@@ -466,14 +483,14 @@ body.home .nav-links a {
   transform: scale(1);
 }
 
-/* Vel protector: el text blanc es llegeix fins i tot sobre les fotos clares */
+/* Vel protector: prou suau per deixar veure les fotos sense perdre llegibilitat */
 .hero-scrim {
   z-index: 1;
   background: linear-gradient(90deg,
-      rgba(13, 30, 32, 0.92) 0%,
-      rgba(13, 30, 32, 0.78) 38%,
-      rgba(13, 30, 32, 0.5) 70%,
-      rgba(13, 30, 32, 0.34) 100%);
+      rgba(13, 30, 32, 0.62) 0%,
+      rgba(13, 30, 32, 0.44) 38%,
+      rgba(13, 30, 32, 0.26) 70%,
+      rgba(13, 30, 32, 0.16) 100%);
 }
 
 .hero::after {
@@ -1149,11 +1166,16 @@ textarea {
   }
 
   .hero-scrim {
-    background: linear-gradient(180deg, rgba(13, 30, 32, 0.88), rgba(13, 30, 32, 0.78));
+    background: linear-gradient(180deg, rgba(13, 30, 32, 0.55), rgba(13, 30, 32, 0.42));
   }
 
-  .hero-slide {
-    background-position: 55% center;
+  /* Foto sencera (sense retall ni zoom) i més petita que al desktop */
+  .hero-slide,
+  .hero-slide.is-active {
+    background-size: contain;
+    background-position: center center;
+    transform: none;
+    transition: opacity 1.1s ease;
   }
 
   .hero-controls {
@@ -2189,9 +2211,12 @@ select.estat-select {
   }
 
   .nav-toggle {
-    min-width: 56px;
-    padding: 0 7px;
-    font-size: 0.8rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-toggle-bars {
+    width: 18px;
   }
 
   .login-card {
@@ -2228,8 +2253,7 @@ select.estat-select {
   }
 
   .nav-toggle {
-    min-width: 52px;
-    padding: 0 6px;
-    font-size: 0.75rem;
+    width: 40px;
+    height: 40px;
   }
 }

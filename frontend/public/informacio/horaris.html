@@ -19,9 +19,13 @@
         <span class="brand-logo-text">EMP</span>
         <span class="brand-name">Escola de Música del Palau</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Obrir menú">
-        <span>Menú</span>
-        <span class="nav-toggle-chevron" aria-hidden="true"></span>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Obrir menú"
+        aria-controls="navLinks" aria-expanded="false">
+        <span class="nav-toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
       </button>
       <div class="nav-links" id="navLinks">
         <a href="/index.html#nivells">El projecte</a>
@@ -190,6 +194,10 @@
       const isOpen = open !== undefined ? open : !navLinks.classList.contains('open');
       navLinks.classList.toggle('open', isOpen);
       if (navOverlay) navOverlay.classList.toggle('show', isOpen);
+      if (navToggle) {
+        navToggle.setAttribute('aria-expanded', String(isOpen));
+        navToggle.setAttribute('aria-label', isOpen ? 'Tancar menú' : 'Obrir menú');
+      }
       document.body.style.overflow = isOpen ? 'hidden' : '';
     }
 

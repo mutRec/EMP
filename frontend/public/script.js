@@ -22,6 +22,10 @@ function toggleMenu(open) {
   const isOpen = open !== undefined ? open : !navLinks.classList.contains('open');
   navLinks.classList.toggle('open', isOpen);
   if (navOverlay) navOverlay.classList.toggle('show', isOpen);
+  if (navToggle) {
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+    navToggle.setAttribute('aria-label', isOpen ? 'Tancar menú' : 'Obrir menú');
+  }
   document.body.style.overflow = isOpen ? 'hidden' : '';
 }
 
