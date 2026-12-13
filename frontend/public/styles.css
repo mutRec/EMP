@@ -1146,12 +1146,14 @@ textarea {
   }
 
   .nav-links a.cta {
-    color: #e6c65e;
-    font-weight: 700;
+    margin-left: 0;
+    background: var(--color-accent);
+    color: #fff;
   }
 
   .nav-links a.cta:hover,
   .nav-links a.cta:focus-visible {
+    background: var(--color-accent-dark);
     color: #fff;
   }
 
@@ -1169,10 +1171,10 @@ textarea {
     background: linear-gradient(180deg, rgba(13, 30, 32, 0.55), rgba(13, 30, 32, 0.42));
   }
 
-  /* Foto sencera (sense retall ni zoom) i més petita que al desktop */
+  /* Foto proporcional que cobreix tot el hero, sense zoom */
   .hero-slide,
   .hero-slide.is-active {
-    background-size: contain;
+    background-size: cover;
     background-position: center center;
     transform: none;
     transition: opacity 1.1s ease;
