@@ -15,6 +15,7 @@
   --color-primary-soft: #e7eeed;
   --color-accent: #d97d3d;
   --color-accent-dark: #b5622a;
+  --color-accent-soft: #fdf1e6;
   --color-gold: #c9a227;
   --color-border: #e6ded2;
   --color-success-bg: #dff3e6;
@@ -702,10 +703,12 @@ body.home .nav-links a {
   padding: 26px 20px;
   text-align: center;
   /*transition: transform 0.18s ease, box-shadow 0.18s ease;*/
+  transition: box-shadow 0.18s ease, background-color 0.18s ease;
 }
 
 .niv-card:hover {
   /*transform: translateY(-4px);*/
+  background-color: var(--color-accent-soft);
   box-shadow: var(--shadow);
 }
 
@@ -768,11 +771,12 @@ body.home .nav-links a {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: 26px;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .info-card:hover {
-  border-color: var(--color-accent);
+  /*border-color: var(--color-accent);*/
+  background-color: var(--color-accent-soft);
   box-shadow: var(--shadow);
 }
 
