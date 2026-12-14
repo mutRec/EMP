@@ -185,6 +185,42 @@ async function carregarCursos() {
 document.addEventListener('DOMContentLoaded', carregarCursos);
 
 // ---------------------------------------------------------------
+// Data de naixement: es mostra en dd/mm/yyyy i s'envia en yyyy-mm-dd
+// ---------------------------------------------------------------
+const dataNaixementInput = document.getElementById('data_naixement');
+
+function formatarDataNaixement(valor) {
+  const digits = String(valor).replace(/\D/g, '').slice(0, 8);
+  if (digits.length <= 2) return digits;
+  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+}
+
+function dataNaixementAISO(valor) {
+  const m = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/.exec(String(valor).trim());
+  if (!m) return null;
+  const dd = Number(m[1]);
+  const mm = Number(m[2]);
+  const yyyy = Number(m[3]);
+  const data = new Date(yyyy, mm - 1, dd);
+  if (data.getFullYear() !== yyyy || data.getMonth() !== mm - 1 || data.getDate() !== dd) return null;
+  return `${m[3]}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+}
+
+if (dataNaixementInput) {
+  dataNaixementInput.addEventListener('input', () => {
+    const formatat = formatarDataNaixement(dataNaixementInput.value);
+    dataNaixementInput.value = formatat;
+    const digits = formatat.replace(/\D/g, '').length;
+    const cursor = digits <= 2 ? digits : digits <= 4 ? digits + 1 : digits + 2;
+    dataNaixementInput.setSelectionRange(cursor, cursor);
+  });
+  dataNaixementInput.addEventListener('blur', () => {
+    dataNaixementInput.value = formatarDataNaixement(dataNaixementInput.value);
+  });
+}
+
+// ---------------------------------------------------------------
 // Enviar el formulari de matrícula
 // ---------------------------------------------------------------
 const form = document.getElementById('matriculaForm');
@@ -203,11 +239,18 @@ if (form) {
     setMissatge('Processant la teva sol·licitud…', 'info');
     submitBtn.disabled = true;
 
+    const dataNaixementISO = dataNaixementAISO(document.getElementById('data_naixement').value);
+    if (!dataNaixementISO) {
+      setMissatge('Introdueix la data de naixement en format dd/mm/yyyy (per exemple, 14/12/2026).', 'error');
+      submitBtn.disabled = false;
+      return;
+    }
+
     const formData = {
       nom_complet: document.getElementById('nom').value.trim(),
       email: document.getElementById('email').value.trim(),
       telefon: document.getElementById('telefon').value.trim(),
-      data_naixement: document.getElementById('data_naixement').value,
+      data_naixement: dataNaixementISO,
       // ✅ CANVI: 'cursDesitjat' en lloc de 'curs'
       curs_id: parseInt(document.getElementById('cursDesitjat').value, 10),
       comentaris: document.getElementById('comentaris').value.trim(),
