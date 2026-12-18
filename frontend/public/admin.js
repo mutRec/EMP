@@ -17,6 +17,20 @@ const ESTAT_CLASSES = {
   'cancel·lada': 'badge--cancel',
 };
 
+// Icones SVG reutilitzables per a les accions de les taules
+const ICON_EDIT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+  <path d="M16.5 9.5 21 5a2.12 2.12 0 0 0-3-3l-4.5 4.5-1 5z"/>
+</svg>`;
+
+const ICON_DELETE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M3 6h18"/>
+  <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
+  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+  <path d="M10 11v6"/>
+  <path d="M14 11v6"/>
+</svg>`;
+
 let cursosCache = [];
 
 // ---------------------------------------------------------------
@@ -187,7 +201,7 @@ async function carregarMatricules() {
             <option value="confirmada" ${m.estat === 'confirmada' ? 'selected' : ''}>Confirmada</option>
             <option value="cancel·lada" ${m.estat === 'cancel·lada' ? 'selected' : ''}>Cancel·lada</option>
           </select>
-          <button class="btn btn--sm btn--danger" data-delete-matricula="${m.matricula_id}">Eliminar</button>
+          <button class="icon-btn icon-btn--danger" type="button" data-delete-matricula="${m.matricula_id}" title="Eliminar matrícula" aria-label="Eliminar matrícula">${ICON_DELETE}</button>
         </span></td>
       `;
       tbody.appendChild(tr);
@@ -295,8 +309,8 @@ async function carregarCursosAdmin() {
         <td data-label="Horari"><span class="cell-value">${escapeHtml(c.horari || '—')}</span></td>
         <td data-label="Estat"><span class="cell-value"><span class="badge ${c.actiu ? 'badge--confirmada' : 'badge--cancel'}">${c.actiu ? 'Actiu' : 'Inactiu'}</span></span></td>
         <td class="actions-cell" data-label="Accions"><span class="cell-value">
-          <button class="btn btn--sm btn--ghost" data-edit-curs="${c.id}">Editar</button>
-          <button class="btn btn--sm btn--danger" data-delete-curs="${c.id}">Eliminar</button>
+          <button class="icon-btn" type="button" data-edit-curs="${c.id}" title="Editar curs" aria-label="Editar curs">${ICON_EDIT}</button>
+          <button class="icon-btn icon-btn--danger" type="button" data-delete-curs="${c.id}" title="Eliminar curs" aria-label="Eliminar curs">${ICON_DELETE}</button>
         </span></td>
       `;
       tbody.appendChild(tr);
