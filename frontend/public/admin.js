@@ -31,6 +31,11 @@ const ICON_DELETE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
   <path d="M14 11v6"/>
 </svg>`;
 
+const ICON_EYE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+  <circle cx="12" cy="12" r="3"/>
+</svg>`;
+
 let cursosCache = [];
 let matriculesCache = [];
 
@@ -174,7 +179,7 @@ function construirQuery() {
 
 async function carregarMatricules() {
   const tbody = document.getElementById('matriculesBody');
-  tbody.innerHTML = '<tr class="empty-row"><td colspan="8">Carregant dades…</td></tr>';
+  tbody.innerHTML = '<tr class="empty-row"><td colspan="7">Carregant dades…</td></tr>';
   matriculesCache = [];
   actualitzarBotonsExport();
 
@@ -184,12 +189,12 @@ async function carregarMatricules() {
     actualitzarBotonsExport();
 
     if (matricules.length === 0) {
-      tbody.innerHTML = '<tr class="empty-row"><td colspan="8">No hi ha matrícules amb aquests filtres.</td></tr>';
+      tbody.innerHTML = '<tr class="empty-row"><td colspan="7">No hi ha matrícules amb aquests filtres.</td></tr>';
       return;
     }
 
     tbody.innerHTML = '';
-    matricules.forEach((m) => {
+    matricules.forEach((m, index) => {
       const tr = document.createElement('tr');
       const badgeClass = ESTAT_CLASSES[m.estat] || '';
       tr.innerHTML = `
@@ -198,14 +203,14 @@ async function carregarMatricules() {
         <td data-label="Contacte"><span class="cell-value">${escapeHtml(m.email)}<br><span style="font-size:0.78rem;color:var(--color-ink-soft);">${escapeHtml(m.telefon || '')}</span></span></td>
         <td data-label="Curs"><span class="cell-value">${escapeHtml(m.curs_nom)}</span></td>
         <td data-label="Preu"><span class="cell-value">${Number(m.preu).toFixed(0)} €</span></td>
-        <td class="comment-cell" data-label="Comentaris" title="${escapeHtml(m.comentaris || '')}"><span class="cell-value">${escapeHtml(m.comentaris || '—')}</span></td>
         <td data-label="Estat"><span class="cell-value"><span class="badge ${badgeClass}">${m.estat}</span></span></td>
         <td class="actions-cell" data-label="Accions"><span class="cell-value">
-          <select class="estat-select" data-id="${m.matricula_id}">
+          <select class="estat-select" data-id="${m.matricula_id}" title="Canviar estat">
             <option value="pendent" ${m.estat === 'pendent' ? 'selected' : ''}>Pendent</option>
             <option value="confirmada" ${m.estat === 'confirmada' ? 'selected' : ''}>Confirmada</option>
             <option value="cancel·lada" ${m.estat === 'cancel·lada' ? 'selected' : ''}>Cancel·lada</option>
           </select>
+          ${m.comentaris ? `<button class="icon-btn icon-btn--info" type="button" data-veure-comentaris="${index}" title="Veure comentaris" aria-label="Veure comentaris">${ICON_EYE}</button>` : ''}
           <button class="icon-btn icon-btn--danger" type="button" data-delete-matricula="${m.matricula_id}" title="Eliminar matrícula" aria-label="Eliminar matrícula">${ICON_DELETE}</button>
         </span></td>
       `;
@@ -218,8 +223,11 @@ async function carregarMatricules() {
     tbody.querySelectorAll('[data-delete-matricula]').forEach((btn) => {
       btn.addEventListener('click', () => eliminarMatricula(btn.dataset.deleteMatricula));
     });
+    tbody.querySelectorAll('[data-veure-comentaris]').forEach((btn) => {
+      btn.addEventListener('click', () => obrirComentaris(Number(btn.dataset.veureComentaris)));
+    });
   } catch (err) {
-    tbody.innerHTML = `<tr class="empty-row"><td colspan="8">Error carregant les matrícules: ${escapeHtml(err.message)}</td></tr>`;
+    tbody.innerHTML = `<tr class="empty-row"><td colspan="7">Error carregant les matrícules: ${escapeHtml(err.message)}</td></tr>`;
   }
 }
 
@@ -247,6 +255,23 @@ async function eliminarMatricula(id) {
     mostrarToast(err.message, true);
   }
 }
+
+function obrirComentaris(index) {
+  const matricula = matriculesCache[index];
+  if (!matricula) return;
+  document.getElementById('comentarisAlumne').textContent = matricula.nom_complet;
+  document.getElementById('comentarisText').textContent = matricula.comentaris || '';
+  document.getElementById('comentarisModalOverlay').classList.add('show');
+}
+
+function tancarComentaris() {
+  document.getElementById('comentarisModalOverlay').classList.remove('show');
+}
+
+document.getElementById('comentarisModalClose').addEventListener('click', tancarComentaris);
+document.getElementById('comentarisModalOverlay').addEventListener('click', (e) => {
+  if (e.target.id === 'comentarisModalOverlay') tancarComentaris();
+});
 
 // ---------------------------------------------------------------
 // EXPORTACIÓ DE PRE-MATRÍCULES

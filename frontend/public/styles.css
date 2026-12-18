@@ -246,6 +246,17 @@ p {
   transform: translateY(1px);
 }
 
+.icon-btn--info {
+  color: var(--color-info-text);
+  border-color: #bcd9e2;
+}
+
+.icon-btn--info:hover {
+  background: var(--color-info-bg);
+  border-color: var(--color-info-text);
+  color: var(--color-info-text);
+}
+
 .icon-btn--danger {
   color: var(--color-error-text);
   border-color: #efc9c6;
@@ -1628,6 +1639,57 @@ table {
   min-width: 760px;
 }
 
+/* Taula de matrícules: amplades fixes perquè mai surti scroll horitzontal */
+.table-matricules {
+  table-layout: fixed;
+  min-width: 0;
+}
+
+.table-matricules th,
+.table-matricules td {
+  padding: 11px 10px;
+  overflow: hidden;
+}
+
+.table-matricules .cell-value {
+  max-width: 100%;
+}
+
+/* Les accions no es retallen mai: selector + icona han de ser visibles */
+.table-matricules td.actions-cell {
+  overflow: visible;
+  white-space: normal;
+}
+
+.table-matricules select.estat-select {
+  min-width: 88px;
+  padding: 4px 3px;
+  font-size: 0.74rem;
+}
+
+.table-matricules .icon-btn {
+  width: 30px;
+  height: 30px;
+}
+
+.table-matricules .icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.table-matricules td.actions-cell .cell-value {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Nom i correu es mostren complets en diverses línies */
+.table-matricules td[data-label="Alumne"] .cell-value,
+.table-matricules td[data-label="Contacte"] .cell-value {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 th,
 td {
   padding: 13px 14px;
@@ -1649,21 +1711,29 @@ tbody tr:hover {
   background: #fbf9f5;
 }
 
+/* La cel·la ha de seguir sent table-cell: si no, el navegador comprimeix
+   el selector d'estat quan la columna de comentaris és llarga. */
 td.actions-cell {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-wrap: wrap;
+  white-space: nowrap;
 }
 
 td.actions-cell .cell-value {
   display: flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
 }
 
 td.comment-cell {
   max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+td.comment-cell .cell-value {
+  display: block;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1702,6 +1772,9 @@ select.estat-select {
   padding: 6px 8px;
   font-size: 0.82rem;
   border-radius: var(--radius-sm);
+  flex: 0 0 auto;
+  min-width: 124px;
+  white-space: nowrap;
 }
 
 .modal-overlay {
@@ -1740,6 +1813,27 @@ select.estat-select {
 .modal-head h3 {
   margin: 0;
   font-size: 1.15rem;
+}
+
+.modal--sm {
+  max-width: 440px;
+}
+
+.comentaris-alumne {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.comentaris-text {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
 }
 
 .modal-close {
@@ -2406,6 +2500,37 @@ select.estat-select {
     overflow: visible;
     white-space: normal;
     text-overflow: clip;
+  }
+
+  tbody td.comment-cell .cell-value {
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+  }
+
+  /* En targetes les amplades fixes ja no s'apliquen */
+  .table-matricules colgroup {
+    display: none;
+  }
+
+  .table-matricules th,
+  .table-matricules td {
+    padding: 8px 0;
+  }
+
+  .table-matricules tbody td {
+    overflow: visible;
+  }
+
+  .table-matricules select.estat-select {
+    min-width: 0;
+    padding: 6px 8px;
+    font-size: 0.82rem;
+  }
+
+  .table-matricules .icon-btn {
+    width: 34px;
+    height: 34px;
   }
 
   .empty-row td,

@@ -110,7 +110,16 @@
         </div>
 
         <div class="table-wrap">
-          <table>
+          <table class="table-matricules">
+            <colgroup>
+              <col style="width: 12%">
+              <col style="width: 14%">
+              <col style="width: 19%">
+              <col style="width: 12%">
+              <col style="width: 7%">
+              <col style="width: 11%">
+              <col style="width: 25%">
+            </colgroup>
             <thead>
               <tr>
                 <th>Data</th>
@@ -118,13 +127,12 @@
                 <th>Contacte</th>
                 <th>Curs</th>
                 <th>Preu</th>
-                <th>Comentaris</th>
                 <th>Estat</th>
                 <th>Accions</th>
               </tr>
             </thead>
             <tbody id="matriculesBody">
-              <tr class="empty-row"><td colspan="8">Carregant dades…</td></tr>
+              <tr class="empty-row"><td colspan="7">Carregant dades…</td></tr>
             </tbody>
           </table>
         </div>
@@ -219,6 +227,20 @@
         <button type="submit" class="btn btn--primary" id="cursSaveBtn">Desar</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- ============ MODAL COMENTARIS ============ -->
+<div class="modal-overlay" id="comentarisModalOverlay">
+  <div class="modal modal--sm">
+    <div class="modal-head">
+      <h3>Comentaris de la matrícula</h3>
+      <button class="modal-close" id="comentarisModalClose" aria-label="Tancar">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="comentaris-alumne" id="comentarisAlumne"></p>
+      <p class="comentaris-text" id="comentarisText"></p>
+    </div>
   </div>
 </div>
 
