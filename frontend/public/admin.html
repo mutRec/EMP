@@ -91,6 +91,24 @@
           <input type="search" id="filterCerca" placeholder="Cerca per nom o email…">
         </div>
 
+        <div class="export-bar">
+          <span class="export-bar-label">Exporta el llistat de pre-matrícules</span>
+          <div class="export-bar-actions">
+            <button class="btn btn--ghost btn--sm export-btn" type="button" id="exportCsvBtn" disabled title="Fitxer CSV amb coma, per a eines genèriques">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              CSV
+            </button>
+            <button class="btn btn--ghost btn--sm export-btn" type="button" id="exportExcelBtn" disabled title="CSV amb delimitador ; i codificació UTF-8, s'obre directament amb Excel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              Excel
+            </button>
+            <button class="btn btn--ghost btn--sm export-btn" type="button" id="exportPdfBtn" disabled title="Obre el full d'impressió per desar-lo com a PDF">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              PDF
+            </button>
+          </div>
+        </div>
+
         <div class="table-wrap">
           <table>
             <thead>
@@ -203,6 +221,9 @@
     </form>
   </div>
 </div>
+
+<!-- ============ FULL D'IMPRESSIÓ (exportació PDF) ============ -->
+<div id="printSheet" class="print-sheet"></div>
 
 <div class="toast" id="toast"></div>
 

@@ -185,38 +185,67 @@ async function carregarCursos() {
 document.addEventListener('DOMContentLoaded', carregarCursos);
 
 // ---------------------------------------------------------------
-// Data de naixement: es mostra en dd/mm/yyyy i s'envia en yyyy-mm-dd
+// Data de naixement: s'accepta dd/mm/yyyy, AAAA-MM-DD (autofarcit),
+// dígits seguits (ddmmyyyy) i altres separadors; sempre s'envia AAAA-MM-DD
 // ---------------------------------------------------------------
 const dataNaixementInput = document.getElementById('data_naixement');
 
-function formatarDataNaixement(valor) {
-  const digits = String(valor).replace(/\D/g, '').slice(0, 8);
-  if (digits.length <= 2) return digits;
-  if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-  return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-}
-
-function dataNaixementAISO(valor) {
-  const m = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/.exec(String(valor).trim());
-  if (!m) return null;
-  const dd = Number(m[1]);
-  const mm = Number(m[2]);
-  const yyyy = Number(m[3]);
+function dataISO(yyyy, mm, dd) {
+  if (!Number.isInteger(yyyy) || !Number.isInteger(mm) || !Number.isInteger(dd)) return null;
+  if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return null;
   const data = new Date(yyyy, mm - 1, dd);
   if (data.getFullYear() !== yyyy || data.getMonth() !== mm - 1 || data.getDate() !== dd) return null;
-  return `${m[3]}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+  return `${String(yyyy).padStart(4, '0')}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+}
+
+function parsearDataNaixement(valor) {
+  const text = String(valor || '').trim();
+  if (!text) return null;
+
+  // Format ISO que posen alguns navegadors en autocompletar `bday`
+  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(text);
+  if (iso) return dataISO(Number(iso[1]), Number(iso[2]), Number(iso[3]));
+
+  const parts = text.split(/[/. -]/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length === 3 && parts.every((p) => /^\d{1,4}$/.test(p))) {
+    // AAAA-MM-DD amb altres separadors
+    if (parts[0].length === 4) {
+      return dataISO(Number(parts[0]), Number(parts[1]), Number(parts[2]));
+    }
+
+    let yyyy;
+    if (parts[2].length === 4) yyyy = Number(parts[2]);
+    else if (parts[2].length === 2) yyyy = 2000 + Number(parts[2]);
+    else return null;
+
+    let a = Number(parts[0]);
+    let b = Number(parts[1]);
+    // Autofarcit en anglès (MM/DD/AAAA): el segon valor és > 12
+    if (b > 12 && a <= 12) [a, b] = [b, a];
+    return dataISO(yyyy, b, a);
+  }
+
+  // Sense separadors: ddmmyyyy (escrit directament des del mòbil)
+  const digits = text.replace(/\D/g, '');
+  if (digits.length === 8) {
+    return dataISO(Number(digits.slice(4)), Number(digits.slice(2, 4)), Number(digits.slice(0, 2)));
+  }
+  return null;
 }
 
 if (dataNaixementInput) {
+  // No reescrivim el valor mentre s'escriu: només eliminem caràcters invalids
   dataNaixementInput.addEventListener('input', () => {
-    const formatat = formatarDataNaixement(dataNaixementInput.value);
-    dataNaixementInput.value = formatat;
-    const digits = formatat.replace(/\D/g, '').length;
-    const cursor = digits <= 2 ? digits : digits <= 4 ? digits + 1 : digits + 2;
-    dataNaixementInput.setSelectionRange(cursor, cursor);
+    const net = dataNaixementInput.value.replace(/[^\d/. -]/g, '').slice(0, 10);
+    if (net !== dataNaixementInput.value) dataNaixementInput.value = net;
   });
+  // En sortir del camp, el deixem en el format dd/mm/yyyy esperat
   dataNaixementInput.addEventListener('blur', () => {
-    dataNaixementInput.value = formatarDataNaixement(dataNaixementInput.value);
+    const iso = parsearDataNaixement(dataNaixementInput.value);
+    if (iso) {
+      const [yyyy, mm, dd] = iso.split('-');
+      dataNaixementInput.value = `${dd}/${mm}/${yyyy}`;
+    }
   });
 }
 
@@ -239,9 +268,9 @@ if (form) {
     setMissatge('Processant la teva sol·licitud…', 'info');
     submitBtn.disabled = true;
 
-    const dataNaixementISO = dataNaixementAISO(document.getElementById('data_naixement').value);
+    const dataNaixementISO = parsearDataNaixement(document.getElementById('data_naixement').value);
     if (!dataNaixementISO) {
-      setMissatge('Introdueix la data de naixement en format dd/mm/yyyy (per exemple, 14/12/2026).', 'error');
+      setMissatge('Introdueix una data de naixement vàlida (per exemple, 14/12/2026).', 'error');
       submitBtn.disabled = false;
       return;
     }

@@ -32,6 +32,7 @@ const ICON_DELETE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" 
 </svg>`;
 
 let cursosCache = [];
+let matriculesCache = [];
 
 // ---------------------------------------------------------------
 // Utilitats
@@ -174,9 +175,13 @@ function construirQuery() {
 async function carregarMatricules() {
   const tbody = document.getElementById('matriculesBody');
   tbody.innerHTML = '<tr class="empty-row"><td colspan="8">Carregant dades…</td></tr>';
+  matriculesCache = [];
+  actualitzarBotonsExport();
 
   try {
     const matricules = await apiFetch(`/admin/matricules${construirQuery()}`);
+    matriculesCache = matricules;
+    actualitzarBotonsExport();
 
     if (matricules.length === 0) {
       tbody.innerHTML = '<tr class="empty-row"><td colspan="8">No hi ha matrícules amb aquests filtres.</td></tr>';
@@ -242,6 +247,124 @@ async function eliminarMatricula(id) {
     mostrarToast(err.message, true);
   }
 }
+
+// ---------------------------------------------------------------
+// EXPORTACIÓ DE PRE-MATRÍCULES
+// ---------------------------------------------------------------
+const EXPORT_COLS = [
+  { label: 'Data', get: (m) => formatDataHora(m.data_matricula) },
+  { label: 'Alumne', get: (m) => m.nom_complet || '' },
+  { label: 'Email', get: (m) => m.email || '' },
+  { label: 'Telèfon', get: (m) => m.telefon || '' },
+  { label: 'Data naixement', get: (m) => dataCurta(m.data_naixement) },
+  { label: 'Curs', get: (m) => m.curs_nom || '' },
+  { label: 'Nivell', get: (m) => NIVELL_LABELS[m.nivell] || m.nivell || '' },
+  { label: 'Preu', get: (m) => `${Number(m.preu).toFixed(2)} €` },
+  { label: 'Curs acadèmic', get: (m) => m.curs_academic || '' },
+  { label: 'Estat', get: (m) => m.estat || '' },
+  { label: 'Comentaris', get: (m) => m.comentaris || '' },
+];
+
+function dataCurta(val) {
+  if (!val) return '';
+  const text = String(val);
+  if (/^\d{4}-\d{2}-\d{2}/.test(text)) return text.slice(0, 10);
+  return new Date(text).toLocaleDateString('ca-ES');
+}
+
+function dataFitxer() {
+  return new Date().toLocaleDateString('sv-SE'); // AAAA-MM-DD en hora local
+}
+
+function comptarPreMatricules(n) {
+  return `${n} pre-matrícula${n === 1 ? '' : 's'}`;
+}
+
+function actualitzarBotonsExport() {
+  const desactivat = matriculesCache.length === 0;
+  ['exportCsvBtn', 'exportExcelBtn', 'exportPdfBtn'].forEach((id) => {
+    document.getElementById(id).disabled = desactivat;
+  });
+}
+
+function escaparCsv(val, delimitador) {
+  const text = val === null || val === undefined ? '' : String(val);
+  return text.includes(delimitador) || text.includes('"') || /[\r\n]/.test(text)
+    ? `"${text.replace(/"/g, '""')}"`
+    : text;
+}
+
+function construirCsv(delimitador) {
+  const linies = [EXPORT_COLS.map((col) => escaparCsv(col.label, delimitador)).join(delimitador)];
+  matriculesCache.forEach((m) => {
+    linies.push(EXPORT_COLS.map((col) => escaparCsv(col.get(m), delimitador)).join(delimitador));
+  });
+  return linies.join('\r\n');
+}
+
+function descarregarFitxer(contingut, nomFitxer) {
+  const url = URL.createObjectURL(new Blob([contingut], { type: 'text/csv;charset=utf-8' }));
+  const enllac = document.createElement('a');
+  enllac.href = url;
+  enllac.download = nomFitxer;
+  document.body.appendChild(enllac);
+  enllac.click();
+  enllac.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportarCsv() {
+  if (!matriculesCache.length) return;
+  descarregarFitxer(construirCsv(','), `prematricules_${dataFitxer()}.csv`);
+  mostrarToast(`Exportades ${comptarPreMatricules(matriculesCache.length)} en CSV.`);
+}
+
+function exportarExcel() {
+  if (!matriculesCache.length) return;
+  // BOM UTF-8 i delimitador ; perquè Excel detecti els accents i les columnes
+  descarregarFitxer(`\uFEFF${construirCsv(';')}`, `prematricules_${dataFitxer()}_excel.csv`);
+  mostrarToast(`Exportades ${comptarPreMatricules(matriculesCache.length)} per a Excel.`);
+}
+
+function textFiltresActius() {
+  const estat = document.getElementById('filterEstat').value;
+  const cursId = document.getElementById('filterCurs').value;
+  const cerca = document.getElementById('filterCerca').value.trim();
+  const curs = cursosCache.find((c) => String(c.id) === String(cursId));
+  const parts = [];
+  if (estat) parts.push(`Estat: ${estat}`);
+  if (curs) parts.push(`Curs: ${curs.nom}`);
+  if (cerca) parts.push(`Cerca: ${cerca}`);
+  return parts.length ? parts.join(' · ') : 'Sense filtres (totes les pre-matrícules)';
+}
+
+function exportarPdf() {
+  if (!matriculesCache.length) return;
+  const capcaleres = EXPORT_COLS.map((col) => `<th>${escapeHtml(col.label)}</th>`).join('');
+  const files = matriculesCache.map((m) => `
+    <tr>${EXPORT_COLS.map((col) => `<td>${escapeHtml(String(col.get(m) ?? ''))}</td>`).join('')}</tr>
+  `).join('');
+
+  document.getElementById('printSheet').innerHTML = `
+    <div class="print-head">
+      <h1>Escola de Música del Palau</h1>
+      <p>Llistat de pre-matrícules · Curs 2026-2027</p>
+      <p class="print-meta">Generat el ${escapeHtml(formatDataHora(new Date().toISOString()))} · ${comptarPreMatricules(matriculesCache.length)}</p>
+      <p class="print-meta">Filtres: ${escapeHtml(textFiltresActius())}</p>
+    </div>
+    <table class="print-table">
+      <thead><tr>${capcaleres}</tr></thead>
+      <tbody>${files}</tbody>
+    </table>`;
+  window.print();
+}
+
+document.getElementById('exportCsvBtn').addEventListener('click', exportarCsv);
+document.getElementById('exportExcelBtn').addEventListener('click', exportarExcel);
+document.getElementById('exportPdfBtn').addEventListener('click', exportarPdf);
+window.addEventListener('afterprint', () => {
+  document.getElementById('printSheet').innerHTML = '';
+});
 
 ['filterEstat', 'filterCurs', 'filterCerca'].forEach((id) => {
   const el = document.getElementById(id);

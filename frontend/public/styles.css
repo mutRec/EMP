@@ -1584,6 +1584,37 @@ textarea {
   min-width: 0;
 }
 
+.export-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-top: -8px;
+  margin-bottom: 18px;
+}
+
+.export-bar-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.export-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.export-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
 .table-wrap {
   background: #fff;
   border: 1px solid var(--color-border);
@@ -2465,5 +2496,81 @@ select.estat-select {
   .nav-toggle {
     width: 40px;
     height: 40px;
+  }
+}
+
+/* ---------- Full d'impressió (exportació PDF de pre-matrícules) ---------- */
+.print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+
+  body > *:not(#printSheet) {
+    display: none !important;
+  }
+
+  #printSheet {
+    display: block !important;
+    color: #000;
+    font-size: 10pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-head {
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--color-primary);
+  }
+
+  .print-head h1 {
+    font-family: var(--font-heading);
+    font-size: 18pt;
+    margin: 0 0 4px;
+  }
+
+  .print-head p {
+    margin: 2px 0;
+  }
+
+  .print-meta {
+    font-size: 8.5pt;
+    color: #444;
+  }
+
+  .print-table {
+    width: 100%;
+    min-width: 0;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 1px solid #999;
+    padding: 4px 6px;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  .print-table th {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-size: 8pt;
+    text-transform: uppercase;
+  }
+
+  .print-table thead {
+    display: table-header-group;
+  }
+
+  .print-table tr {
+    break-inside: avoid;
   }
 }

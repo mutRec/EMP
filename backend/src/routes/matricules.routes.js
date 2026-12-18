@@ -7,6 +7,13 @@ function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+function isValidDateISO(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value))) return false;
+  const [yyyy, mm, dd] = String(value).split('-').map(Number);
+  const data = new Date(Date.UTC(yyyy, mm - 1, dd));
+  return data.getUTCFullYear() === yyyy && data.getUTCMonth() === mm - 1 && data.getUTCDate() === dd;
+}
+
 // Processar una nova sol·licitud de matrícula des del formulari públic
 router.post('/', async (req, res) => {
   const { nom_complet, email, telefon, data_naixement, curs_id, comentaris } = req.body;
@@ -16,6 +23,9 @@ router.post('/', async (req, res) => {
   }
   if (!isValidEmail(email)) {
     return res.status(400).json({ error: 'El correu electrònic no és vàlid.' });
+  }
+  if (!isValidDateISO(data_naixement)) {
+    return res.status(400).json({ error: 'La data de naixement no és vàlida.' });
   }
 
   const client = await db.pool.connect();
